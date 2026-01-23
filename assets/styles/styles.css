@@ -199,10 +199,13 @@ a:hover {
     line-height: 1.8rem;
     margin-bottom: 1.8rem;
 }
+.content__main-item.project {
+    gap: 20px;
+}
 .content__main-item.project img {
     max-width: 300px;
     height: auto;
-    margin-right: 10px;
+    margin-right: 0;
     border-radius: 25px;
 }
 

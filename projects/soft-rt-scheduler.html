@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SoftRT-Scheduler - Murat Aitov</title>
+    <link rel="stylesheet" type="text/css" href="/assets/styles/styles.css">
+</head>
+<body>
+    <div class="main">
+        <div class="header">
+            <a href="/">
+                <span>← Back to Portfolio</span>
+            </a>
+        </div>
+        <div class="content">
+            <div class="content__main">
+                <h1 class="content__about-header">SoftRT-Scheduler - Soft Real-Time Trading System</h1>
+
+                <div class="content__main-item">
+                    <div class="main-item__description">
+                        <p><strong>Overview:</strong> A high-performance soft real-time trading system in C showcasing advanced OS concepts: lock-free ring buffers, POSIX threads with CPU affinity and RT scheduling, explicit state machines, deadline-based scheduling (no sleep()), structured logging, latency histograms (p50/p95/p99), and comprehensive fault injection for robustness testing.</p>
+                    </div>
+                </div>
+
+                <h2 class="content__subheader">Key Technical Achievements</h2>
+
+                <div class="content__main-item">
+                    <div class="main-item__description">
+                        <p><strong>Concurrency & Synchronization:</strong> Lock-free SPSC ring buffer for zero-overhead IPC, MPMC queue with mutex + condition variables for worker distribution, and configurable backpressure policies (BLOCK, DROP, SHED_OLD).</p>
+                        <p><strong>Real-Time Features:</strong> Deadline-based scheduling using a monotonic clock (no sleep()), CPU affinity support (pthread_setaffinity_np), RT scheduling with SCHED_FIFO/SCHED_RR, and sub-millisecond latency tracking with p50/p95/p99 percentiles.</p>
+                        <p><strong>Reliability & Observability:</strong> Explicit state machine (INIT -> RUNNING -> DRAINING -> SHUTDOWN), graceful shutdown (SIGINT/SIGTERM) with queue draining, structured logging with timestamps/levels/thread IDs, and fault injection (worker hangs, crashes, tick drops, queue overflow).</p>
+                        <p><strong>Configuration & Metrics:</strong> Full CLI with 15+ options, INI config file support, real-time metrics export to CSV/JSON, and a comprehensive unit test suite (16 tests).</p>
+                    </div>
+                </div>
+
+                <h2 class="content__subheader">Architecture</h2>
+
+                <div class="content__main-item">
+                    <div class="main-item__description">
+                        <p>The system consists of three main components:</p>
+                        <p><strong>1. Feed Thread:</strong> Generates market ticks with configurable workload patterns (steady, burst, random).</p>
+                        <p><strong>2. Dispatcher Thread:</strong> Routes ticks from the lock-free queue to the worker pool.</p>
+                        <p><strong>3. Worker Pool:</strong> Processes ticks using trading strategies (Moving Average, Momentum).</p>
+                    </div>
+                </div>
+
+                <h2 class="content__subheader">Performance</h2>
+
+                <div class="content__main-item">
+                    <div class="main-item__description">
+                        <p><strong>Throughput:</strong> 10,000+ ticks/second (sustained).</p>
+                        <p><strong>Latency:</strong> Average &lt; 100 microseconds.</p>
+                        <p><strong>Stability:</strong> Valgrind-clean, zero memory leaks.</p>
+                    </div>
+                </div>
+
+                <h2 class="content__subheader">Gallery</h2>
+
+                <div class="content__main-item">
+                    <div class="main-item__description">
+                        <img src="/assets/img/SOFTFT-SCHEDULER/Features.png" alt="SoftRT-Scheduler Features" style="width: 100%; max-width: 800px; height: auto; margin-bottom: 16px;">
+                        <img src="/assets/img/SOFTFT-SCHEDULER/Engine%20Stats.png" alt="Engine Stats" style="width: 100%; max-width: 800px; height: auto; margin-bottom: 16px;">
+                        <img src="/assets/img/SOFTFT-SCHEDULER/Market.png" alt="Market Simulation" style="width: 100%; max-width: 800px; height: auto; margin-bottom: 16px;">
+                        <img src="/assets/img/SOFTFT-SCHEDULER/Diagram.png" alt="System Architecture Diagram" style="width: 100%; max-width: 800px; height: auto; margin-bottom: 16px;">
+                        <img src="/assets/img/SOFTFT-SCHEDULER/MPMC_Ring_Buffer.png" alt="MPMC Ring Buffer" style="width: 100%; max-width: 800px; height: auto;">
+                    </div>
+                </div>
+
+                <div class="content__main-item">
+                    <div class="main-item__description">
+                        <p><strong>Technology Stack:</strong> C11, POSIX Threads, Lock-free Data Structures, CPU Affinity, Real-time Scheduling, Monotonic Clocks</p>
+                        <p><strong>Repository:</strong> <a href="https://github.com/MuratAitov/SoftRT-Scheduler" target="_blank">github.com/MuratAitov/SoftRT-Scheduler</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+            <div>
+                <span>© Murat Aitov</span>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

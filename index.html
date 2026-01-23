@@ -10,13 +10,6 @@
 <body>
     <div class="main">
         <div class="header">
-            <a href="#">
-                <span>EN</span>
-            </a>
-            <span>|</span>
-            <a href="/ru">
-                <span>RU</span>
-            </a>
         </div>
         <div class="content">
             <div class="content__hello">
@@ -80,10 +73,10 @@
                                 <span>Robotics Project</span>
                             </div>
                             <div class="main-item__description">
-                                <p>Coming soon! An exciting robotics project currently in the planning and development phase. More details will be revealed as the project progresses.</p>
+                                <p>Built control and simulation software for Unitree B2 and H2 robots, including MuJoCo-based testing and RNN-driven motion behaviors. Focused on reliable locomotion pipelines and real-time tuning workflows.</p>
                             </div>
                             <div class="main-item__subdescription">
-                                <p><span>Stack:</span> TBA</p>
+                                <p><span>Stack:</span> C++, Python, MuJoCo, RNN</p>
                                 <p class="main-item__links"><span style="color: #666;">Coming Soon</span></p>
                             </div>
                         </div>
@@ -91,6 +84,23 @@
                 </div>
                 <h1 class="content__about-header">Recent Projects</h1>
                 <div id="recent-projects" class="projects-section">
+                    <div class="content__main-item project" draggable="true" data-project="softrt-scheduler">
+                        <a data-fslightbox href="assets/img/SOFTFT-SCHEDULER/Features.png">
+                            <img src="assets/img/SOFTFT-SCHEDULER/Features.png" alt="SoftRT-Scheduler" style="width: 100%; max-width: 400px; height: auto;">
+                        </a>
+                        <div>
+                            <div class="main-item__title">
+                                <span>SoftRT-Scheduler - Soft Real-Time Trading System</span>
+                            </div>
+                            <div class="main-item__description">
+                                <p>A high-performance soft real-time trading system in C demonstrating advanced OS concepts: lock-free ring buffers, POSIX threads with CPU affinity and RT scheduling, explicit state machines, deadline-based scheduling (no sleep()), structured logging, latency histograms (p50/p95/p99), and fault injection for robustness testing.</p>
+                            </div>
+                            <div class="main-item__subdescription">
+                                <p><span>Stack:</span> C11, POSIX Threads, Lock-free Data Structures, CPU Affinity, Real-time Scheduling, Monotonic Clocks</p>
+                                <p class="main-item__links"><a href="https://github.com/MuratAitov/SoftRT-Scheduler" target="_blank"><span>Source Code</span></a><span>|</span><a href="/projects/soft-rt-scheduler.html" target="_blank"><span>Details</span></a> </p>
+                            </div>
+                        </div>
+                    </div>
                     <div class="content__main-item project" draggable="true" data-project="smartenroll">
                         <a data-fslightbox href="assets/img/Smart_Enroll/image copy 4.png">
                             <img src="assets/img/Smart_Enroll/image copy 4.png" alt="SmartEnroll" style="width: 100%; max-width: 400px; height: auto;">
@@ -104,7 +114,7 @@
                             </div>
                             <div class="main-item__subdescription">
                                 <p><span>Stack:</span> Flask, Python, Supabase, React, Scikit-learn, TensorFlow</p>
-                                <p class="main-item__links"><a href="https://github.com/MuratAitov/SmartEnroll" target="_blank"><span>Source Code</span></a><span>|</span><a href="/projects/smartenroll.html" target="_blank"><span>Demo</span></a> </p>
+                                <p class="main-item__links"><a href="https://github.com/MuratAitov/SmartEnroll" target="_blank"><span>Source Code</span></a><span>|</span><a href="/projects/smartenroll.html" target="_blank"><span>Details</span></a> </p>
                             </div>
                         </div>
                     </div>
@@ -121,7 +131,7 @@
                             </div>
                             <div class="main-item__subdescription">
                                 <p><span>Stack:</span> Python, Machine Learning, Deep Learning, Data Science</p>
-                                <p class="main-item__links"><a href="https://github.com/MuratAitov/condor" target="_blank"><span>Private Repository</span></a><span>|</span><a href="/projects/condor.html" target="_blank"><span>Demo</span></a> </p>
+                                <p class="main-item__links"><a href="https://github.com/MuratAitov/condor" target="_blank"><span>Private Repository</span></a><span>|</span><a href="/projects/condor.html" target="_blank"><span>Details</span></a> </p>
                             </div>
                         </div>
                     </div>
@@ -144,13 +154,7 @@
                     </div>
                 </div>
                 
-                <h1 class="content__about-header">
-                    Other Projects 
-                    <label class="toggle-switch">
-                        <input type="checkbox" id="other-projects-toggle" checked>
-                        <span class="toggle-slider"></span>
-                    </label>
-                </h1>
+                <h1 class="content__about-header">Other Projects</h1>
                 <div id="other-projects" class="projects-section">
                     <div class="content__main-item project" draggable="true" data-project="games">
                         <div>
