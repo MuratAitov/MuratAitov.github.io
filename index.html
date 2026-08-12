@@ -1,228 +1,286 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Personal Portfolio – Murat Aitov</title>
-    <link rel="stylesheet" type="text/css" href="/assets/styles/styles.css">
-    <link rel="stylesheet" type="text/css" href="/assets/styles/portfolio-interactive.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Murat Aitov is an AI/ML systems engineer building production AI agents, GPU-optimized ML systems, and high-performance software.">
+    <meta name="theme-color" content="#f7f7f4">
+    <meta property="og:title" content="Murat Aitov — AI/ML Systems Engineer">
+    <meta property="og:description" content="Production AI agents, GPU-optimized ML systems, and high-performance software.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://murataitov.github.io/">
+    <title>Murat Aitov — AI/ML Systems Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/styles/home.css">
 </head>
 <body>
-    <div class="main">
-        <div class="header">
-        </div>
-        <div class="content">
-            <div class="content__hello">
-                <img class="content__hello-img" src="assets/img/avatar.png" alt="Avatar">
-                <div class="content__hello-text">
-                    <span class="content__name">
-                        <a href="/">Hey, I'm Murat.</a>
-                    </span>
-                    <span class="content__description">Computer Science Student </span>
-                    <nav class="content__social">
-                        <a href="https://www.linkedin.com/in/murataitov/" target="_blank" class="content__social-item">
-                            <img src="assets/img/icons/in.svg" alt="LinkedIn">
-                            <span>LinkedIn</span>
-                        </a>
-                        <a href="https://t.me/Aitov_sr" target="_blank" class="content__social-item">
-                            <img src="assets/img/icons/telegram.svg" alt="Telegram">
-                            <span>Telegram</span>
-                        </a>
-                        <a href="https://github.com/MuratAitov" target="_blank" class="content__social-item">
-                            <img src="assets/img/icons/github.svg" alt="GitHub">
-                            <span>GitHub</span>
-                        </a>
-                        <a href="mailto:murat.aitov@icloud.com" class="content__social-item">
-                            <img src="assets/img/icons/email.png" alt="Email">
-                            <span>Email</span>
-                        </a>
-                    </nav>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <a class="brand" href="#top" aria-label="Murat Aitov, home">
+            <span class="brand-name">Murat Aitov</span>
+        </a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span></span><span></span>
+            <span class="sr-only">Open navigation</span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+            <a href="#work">Work</a>
+            <a href="#experience">Experience</a>
+            <a href="#expertise">Expertise</a>
+            <a class="nav-contact" href="mailto:muratos1212@gmail.com">Let's talk <span aria-hidden="true">↗</span></a>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="hero" id="top">
+            <div class="hero-copy">
+                <div class="eyebrow">Software Engineer · AI/ML Systems</div>
+                <h1>Hey, I'm <em>Murat.</em></h1>
+                <p class="hero-lede">I'm a software engineer and Gonzaga graduate based in Spokane. I work on AI agents, machine-learning infrastructure, robotics, and performance-critical software—and I like understanding how things work all the way down.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#work">See my work <span aria-hidden="true">↓</span></a>
+                    <a class="button button-secondary" href="https://github.com/MuratAitov" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
-            <div class="content__main">
-                <div class="content__main-item">
-                    <div class="main-item__description">
-                        <p>I've always known that technology would be my path. From my early years, I was curious about how things work, and this curiosity naturally grew into programming and building systems.</p>
-                        <p>Now I'm a Computer Science student (Data Science concentration) at Gonzaga University, graduating in 2026. My main focus is software engineering, data science, and machine learning.</p>
-                        <p>I don't just think about code — I care about architecture, business value, and creating products that people actually use. Clients, teammates, and professors often highlight my ability to combine technical depth with practical results.</p>
-                        <p>Almost every project I've been part of has brought new recommendations and new opportunities — and that's what I'm most proud of.</p>
-                    </div>
+
+            <figure class="portrait">
+                <img src="/assets/img/avatar.png" alt="Illustrated portrait of Murat Aitov">
+                <figcaption><span></span> Spokane, Washington</figcaption>
+            </figure>
+        </section>
+
+        <section class="section" id="work">
+            <div class="section-heading reveal">
+                <div>
+                    <span class="section-number">01 / SELECTED WORK</span>
+                    <h2>Selected projects</h2>
                 </div>
-                <h1 class="content__about-header">Working Now</h1>
-                <div id="working-now" class="projects-section">
-                    <div class="content__main-item project" draggable="true" data-project="loggers">
-                        <a data-fslightbox href="assets/img/logs.png">
-                            <img src="assets/img/logs.png" alt="Loggers" style="width: 100%; max-width: 400px; height: auto;">
-                        </a>
-                        <div>
-                            <div class="main-item__title">
-                                <span>Loggers – Log Anomaly Detection System</span>
-                            </div>
-                            <div class="main-item__description">
-                                <p>Advanced log analysis system designed to evaluate company log data and identify anomalies using state-of-the-art machine learning techniques. The project combines multiple approaches including deep learning, natural language processing, and statistical modeling to detect unusual patterns, security threats, and system irregularities in large-scale log datasets.</p>
-                            </div>
-                            <div class="main-item__subdescription">
-                                <p><span>Stack:</span> LSTM, BERT, Tokenization, Drain3, Gated Recurrent Unit, Markov Models, Python, Deep Learning</p>
-                                <p class="main-item__links"><span style="color: #666;">In Development</span></p>
-                            </div>
+                <p>Things I have recently built, researched, or am still actively improving.</p>
+            </div>
+
+            <div class="project-list">
+                <article class="project-feature project-green reveal">
+                    <div class="project-index">01</div>
+                    <div class="project-copy">
+                        <span class="project-status">In development · July 2026 — Present</span>
+                        <h3>LLM GPU Inference<br>Optimization Engine</h3>
+                        <p>GPU-accelerated Transformer inference and evaluation framework for profiling latency, throughput, memory behavior, and utilization across batch sizes, sequence lengths, and precision settings.</p>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>C++</li><li>Python</li><li>PyTorch</li><li>CUDA</li><li>Mixed Precision</li>
+                        </ul>
+                    </div>
+                    <div class="project-visual gpu-visual" aria-hidden="true">
+                        <div class="metric-label">THROUGHPUT PROFILE</div>
+                        <div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                        <div class="chart-axis"><span>FP32</span><span>FP16</span></div>
+                    </div>
+                </article>
+
+                <article class="project-feature project-purple reveal">
+                    <div class="project-index">02</div>
+                    <div class="project-copy">
+                        <span class="project-status">September 2025 — Present</span>
+                        <h3>Log Analysis Tool</h3>
+                        <p>End-to-end anomaly detection pipeline for large-scale system logs using sequence modeling, structured tokenization, and iterative refinement.</p>
+                        <div class="project-results">
+                            <div><strong>98.7%</strong><span>prediction accuracy</span></div>
+                            <div><strong>~50%</strong><span>fewer false positives</span></div>
+                        </div>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>PyTorch</li><li>Transformers</li><li>LSTM/BLSTM</li><li>Azure VMs</li>
+                        </ul>
+                    </div>
+                    <div class="project-visual log-visual" aria-hidden="true">
+                        <div class="terminal-top"><i></i><i></i><i></i><span>anomaly_monitor.py</span></div>
+                        <div class="log-lines">
+                            <span>14:02:18&nbsp; request accepted</span>
+                            <span>14:02:19&nbsp; sequence encoded</span>
+                            <span class="warning">14:02:19&nbsp; anomaly detected</span>
+                            <span>14:02:20&nbsp; confidence 0.987</span>
+                            <span>14:02:20&nbsp; alert dispatched</span>
                         </div>
                     </div>
-                    <div class="content__main-item project" draggable="true" data-project="robotics">
-                        <div>
-                            <div class="main-item__title">
-                                <span>Robotics Project</span>
-                            </div>
-                            <div class="main-item__description">
-                                <p>Built control and simulation software for Unitree B2 and H2 robots, including MuJoCo-based testing and RNN-driven motion behaviors. Focused on reliable locomotion pipelines and real-time tuning workflows.</p>
-                            </div>
-                            <div class="main-item__subdescription">
-                                <p><span>Stack:</span> C++, Python, MuJoCo, RNN</p>
-                                <p class="main-item__links"><span style="color: #666;">Coming Soon</span></p>
-                            </div>
+                </article>
+
+                <article class="project-feature project-robotics reveal">
+                    <div class="project-index">03</div>
+                    <div class="project-copy">
+                        <span class="project-status">Reinforcement learning · Robotics</span>
+                        <h3>Unitree Locomotion<br>Simulation</h3>
+                        <p>PyTorch and MuJoCo reinforcement-learning environments for Unitree B2 and H1 robots, with reward shaping and gait-stability metrics for locomotion training and evaluation.</p>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>Python</li><li>PyTorch</li><li>MuJoCo</li><li>Reinforcement Learning</li><li>CUDA</li>
+                        </ul>
+                    </div>
+                    <div class="project-gallery" aria-label="MuJoCo obstacle-course simulation screenshots">
+                        <figure>
+                            <img src="/assets/img/robotics/unitree-obstacle-course.png" alt="Unitree robot navigating a MuJoCo obstacle course" loading="lazy">
+                        </figure>
+                        <figure>
+                            <img src="/assets/img/robotics/unitree-obstacle-close.png" alt="Close view of a Unitree robot approaching an obstacle in MuJoCo" loading="lazy">
+                        </figure>
+                        <span class="gallery-caption">MUJOCO / OBSTACLE ENVIRONMENT</span>
+                    </div>
+                </article>
+
+                <article class="project-feature project-blue reveal">
+                    <div class="project-index">04</div>
+                    <div class="project-copy">
+                        <span class="project-status">November 2025</span>
+                        <h3>Soft Real-Time<br>Processing Engine</h3>
+                        <p>Multithreaded C/Linux runtime with an explicit lifecycle state machine, graceful shutdown, a lock-free bounded SPSC ring buffer, and a bounded MPMC queue.</p>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>C</li><li>Linux</li><li>POSIX Threads</li><li>Concurrency</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://github.com/MuratAitov/SoftRT-Scheduler" target="_blank" rel="noreferrer">Source code ↗</a>
+                            <a href="/projects/soft-rt-scheduler.html">Case study →</a>
                         </div>
                     </div>
-                </div>
-                <h1 class="content__about-header">Recent Projects</h1>
-                <div id="recent-projects" class="projects-section">
-                    <div class="content__main-item project" draggable="true" data-project="softrt-scheduler">
-                        <a data-fslightbox href="assets/img/SOFTFT-SCHEDULER/Features.png">
-                            <img src="assets/img/SOFTFT-SCHEDULER/Features.png" alt="SoftRT-Scheduler" style="width: 100%; max-width: 400px; height: auto;">
-                        </a>
-                        <div>
-                            <div class="main-item__title">
-                                <span>SoftRT-Scheduler - Soft Real-Time Trading System</span>
-                            </div>
-                            <div class="main-item__description">
-                                <p>A high-performance soft real-time trading system in C demonstrating advanced OS concepts: lock-free ring buffers, POSIX threads with CPU affinity and RT scheduling, explicit state machines, deadline-based scheduling (no sleep()), structured logging, latency histograms (p50/p95/p99), and fault injection for robustness testing.</p>
-                            </div>
-                            <div class="main-item__subdescription">
-                                <p><span>Stack:</span> C11, POSIX Threads, Lock-free Data Structures, CPU Affinity, Real-time Scheduling, Monotonic Clocks</p>
-                                <p class="main-item__links"><a href="https://github.com/MuratAitov/SoftRT-Scheduler" target="_blank"><span>Source Code</span></a><span>|</span><a href="/projects/soft-rt-scheduler.html" target="_blank"><span>Details</span></a> </p>
-                            </div>
-                        </div>
+                    <div class="project-visual queue-visual" aria-hidden="true">
+                        <span>PRODUCER</span><b>→</b>
+                        <div class="queue"><i></i><i></i><i></i><i></i><i></i></div>
+                        <b>→</b><span>CONSUMER</span>
                     </div>
-                    <div class="content__main-item project" draggable="true" data-project="smartenroll">
-                        <a data-fslightbox href="assets/img/Smart_Enroll/image copy 4.png">
-                            <img src="assets/img/Smart_Enroll/image copy 4.png" alt="SmartEnroll" style="width: 100%; max-width: 400px; height: auto;">
-                        </a>
-                        <div>
-                            <div class="main-item__title">
-                                <span>SmartEnroll – Student Course Planner</span>
-                            </div>
-                            <div class="main-item__description">
-                                <p>A web-based enrollment system that helps students choose courses and avoid scheduling conflicts. It provides advanced filtering, real-time conflict detection, and personalized pathways to graduation. Built with Flask using Blueprints, it also supports advisor feedback and integration with degree requirements.</p>
-                            </div>
-                            <div class="main-item__subdescription">
-                                <p><span>Stack:</span> Flask, Python, Supabase, React, Scikit-learn, TensorFlow</p>
-                                <p class="main-item__links"><a href="https://github.com/MuratAitov/SmartEnroll" target="_blank"><span>Source Code</span></a><span>|</span><a href="/projects/smartenroll.html" target="_blank"><span>Details</span></a> </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="content__main-item project" draggable="true" data-project="condor">
-                        <a data-fslightbox href="assets/img/condor.png">
-                            <img src="assets/img/condor.png" alt="Condor" style="width: 100%; max-width: 400px; height: auto;">
-                        </a>
-                        <div>
-                            <div class="main-item__title">
-                                <span>Condor – S&P 500 Forecasting</span>
-                            </div>
-                            <div class="main-item__description">
-                                <p>A specialized ML system for 15-minute S&P 500 prediction optimized for Iron Condor options strategies. The system identifies low-volatility periods where markets trade sideways, enabling profitable options spreads. Uses proprietary algorithms (details restricted by NDA).</p>
-                            </div>
-                            <div class="main-item__subdescription">
-                                <p><span>Stack:</span> Python, Machine Learning, Deep Learning, Data Science</p>
-                                <p class="main-item__links"><a href="https://github.com/MuratAitov/condor" target="_blank"><span>Private Repository</span></a><span>|</span><a href="/projects/condor.html" target="_blank"><span>Details</span></a> </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="content__main-item project" draggable="true" data-project="parsimony">
-                        <a data-fslightbox href="assets/img/parsimony.png">
-                            <img src="assets/img/parsimony.png" alt="Parsimony" style="width: 100%; max-width: 400px; height: auto;">
-                        </a>
-                        <div>
-                            <div class="main-item__title">
-                                <span>Parsimony – Syntax Tree Parser & Custom Dictionary</span>
-                            </div>
-                            <div class="main-item__description">
-                                <p>A groundbreaking NLP research project focused on creating an intelligent dictionary system that understands word meanings based on syntactic context. The core challenge was building a comprehensive dictionary from Wikipedia's entire corpus and training models to assign correct word meanings based on grammatical position within sentence structures.</p>
-                            </div>
-                            <div class="main-item__subdescription">
-                                <p><span>Stack:</span> Python, Elasticsearch, Custom NLP Parsers, Wikipedia Data Processing, Syntax Tree Algorithms</p>
-                                <p class="main-item__links"><a href="https://parsimony-server.web.app" target="_blank"><span>Live Demo</span></a><span>|</span><a href="/projects/parsimony.html" target="_blank"><span>Details</span></a> </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <h1 class="content__about-header">Other Projects</h1>
-                <div id="other-projects" class="projects-section">
-                    <div class="content__main-item project" draggable="true" data-project="games">
-                        <div>
-                            <div class="main-item__title">
-                                <span>Game Development Projects</span>
-                            </div>
-                            <div class="main-item__description">
-                                <p><strong>Chess Engine (Python):</strong> Complete chess game implementation featuring move validation, check/checkmate detection, and AI opponent using minimax algorithm with alpha-beta pruning. Includes clean OOP design with separate classes for pieces, board state, and game logic.</p>
-                                <p><strong>Monopoly Terminal Game (C++):</strong> Full console-based Monopoly implementation with property management, banking system, chance/community cards, and turn-based gameplay. Demonstrates advanced C++ concepts including inheritance, polymorphism, and memory management.</p>
-                            </div>
-                            <div class="main-item__subdescription">
-                                <p><span>Stack:</span> Python, C++, Object-Oriented Programming, Game Logic Algorithms</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="content__main-item project" draggable="true" data-project="lifestyle">
-                        <div>
-                            <div class="main-item__title">
-                                <span>Clothes Inventory Tracker</span>
-                            </div>
-                            <div class="main-item__description">
-                                <p>Personal wardrobe management system designed to optimize clothing usage and outfit planning. Features usage pattern analysis, wear frequency tracking, and intelligent outfit recommendations based on weather, occasion, and personal style preferences. Includes data visualization for clothing utilization insights and wardrobe optimization suggestions.</p>
-                            </div>
-                            <div class="main-item__subdescription">
-                                <p><span>Stack:</span> JavaScript, Python, Data Visualization, Personal Analytics</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="content__main-item project" draggable="true" data-project="telegram-bots">
-                        <div>
-                            <div class="main-item__title">
-                                <span>Telegram Automation Bots</span>
-                            </div>
-                            <div class="main-item__description">
-                                <p><strong>Sup Olymp Bot:</strong> Educational assistant helping students find optimal programming olympiads for university admission without entrance exams (БВИ). Features competition database, eligibility checking, and personalized recommendations based on student profile and academic goals.</p>
-                                <p><strong>Visa Slot Alert Bot:</strong> Real-time monitoring system for visa appointment availability across multiple consulates. Implements web scraping, notification system, and user subscription management with instant alerts when slots become available.</p>
-                            </div>
-                            <div class="main-item__subdescription">
-                                <p><span>Stack:</span> Python, Telegram Bot API, Web Scraping, Automation, Notifications</p>
-                            </div>
-                        </div>
-                    </div>
+                </article>
+            </div>
+
+            <div class="archive-row reveal">
+                <span>Other projects</span>
+                <div>
+                    <a href="/projects/parsimony.html">
+                        <strong>Parsimony</strong>
+                        <small>NLP parsing and semantic word matching</small>
+                        <span>View →</span>
+                    </a>
+                    <a href="/projects/condor.html">
+                        <strong>Condor</strong>
+                        <small>15-minute financial forecasting system</small>
+                        <span>View →</span>
+                    </a>
+                    <a href="/projects/smartenroll.html">
+                        <strong>SmartEnroll</strong>
+                        <small>Course planning and conflict detection</small>
+                        <span>View →</span>
+                    </a>
                 </div>
             </div>
-        </div>
-        <div class="footer">
+        </section>
+
+        <section class="section experience-section" id="experience">
+            <div class="section-heading reveal">
+                <div>
+                    <span class="section-number">02 / EXPERIENCE</span>
+                    <h2>Experience</h2>
+                </div>
+                <p>Professional work across AI products, cloud platforms, robotics, and university classrooms.</p>
+            </div>
+
+            <div class="timeline">
+                <article class="role reveal">
+                    <div class="role-date">MAY 2026 — PRESENT</div>
+                    <div class="role-main">
+                        <h3>Software Engineer</h3>
+                        <p class="company">Registered Agents Inc. / Corporate Tools</p>
+                        <ul>
+                            <li>Reduced the MCP tool surface from approximately 180 to 20 context-relevant tools through topic-based routing, minimizing context overhead and simplifying tool selection.</li>
+                            <li>Developed new MCP tools from customer and product needs and integrated them into production agent workflows.</li>
+                            <li>Conducted code reviews, debugged production issues, and maintained AI chat and backend services.</li>
+                        </ul>
+                        <p class="role-stack">Python · Ruby on Rails · Vue.js · AI Agents · MCP</p>
+                    </div>
+                </article>
+
+                <article class="role reveal">
+                    <div class="role-date">NOV 2025 — PRESENT</div>
+                    <div class="role-main">
+                        <h3>Co-Founder & Software Engineer</h3>
+                        <p class="company">Mocerto</p>
+                        <ul>
+                            <li>Built and deployed a Google Cloud-hosted customs-document validation platform, owning its architecture, PostgreSQL workflows, and Cloud Storage integration.</li>
+                            <li>Designed end-to-end ingestion, validation, storage, and reviewer workflows for real customer operations.</li>
+                        </ul>
+                        <p class="role-stack">Next.js · TypeScript · Google Cloud · PostgreSQL · Cloud Storage</p>
+                    </div>
+                </article>
+
+                <article class="role reveal">
+                    <div class="role-date">JAN 2024 — MAY 2026</div>
+                    <div class="role-main">
+                        <h3>Software Engineer</h3>
+                        <p class="company">Pangeon</p>
+                        <ul>
+                            <li>Built PyTorch/MuJoCo reinforcement-learning environments for Unitree B2 and H1 robots with reward shaping and gait-stability metrics.</li>
+                            <li>Developed Python/SQL pipelines for high-frequency financial data and integrated 15-minute forecasting models.</li>
+                            <li>Engineered NLP preprocessing for an LLM reasoning system with custom POS tagging and Elasticsearch word matching.</li>
+                        </ul>
+                        <p class="role-stack">Python · PyTorch · CUDA · MuJoCo · RL · SQL · Docker · Elasticsearch</p>
+                    </div>
+                </article>
+
+                <article class="role reveal">
+                    <div class="role-date">DEC 2024 — MAY 2026</div>
+                    <div class="role-main">
+                        <h3>Teaching Assistant</h3>
+                        <p class="company">Gonzaga University</p>
+                        <ul>
+                            <li>Supported more than 200 students across six computer science courses, debugging and optimizing Python, C++, Java, and Assembly code.</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section" id="expertise">
+            <div class="section-heading reveal">
+                <div>
+                    <span class="section-number">03 / EXPERTISE</span>
+                    <h2>What I work with</h2>
+                </div>
+            </div>
+
+            <div class="expertise-grid">
+                <article class="expertise-card reveal"><span>01</span><h3>AI Agents & MCP</h3><p>Model Context Protocol, tool routing, agent workflows, Transformers</p></article>
+                <article class="expertise-card reveal"><span>02</span><h3>GPU & ML Systems</h3><p>CUDA, PyTorch, GPU profiling, mixed precision, reinforcement learning</p></article>
+                <article class="expertise-card reveal"><span>03</span><h3>Systems Engineering</h3><p>C, C++, Linux/Unix, POSIX Threads, concurrency, socket programming</p></article>
+                <article class="expertise-card reveal"><span>04</span><h3>Data & Cloud</h3><p>Python, SQL, PostgreSQL, Docker, Google Cloud, Azure VMs</p></article>
+            </div>
+        </section>
+
+        <section class="education reveal" aria-labelledby="education-heading">
             <div>
-                <span>© Murat Aitov</span>
+                <span class="section-number">04 / EDUCATION</span>
+                <h2 id="education-heading">Gonzaga University</h2>
+                <p>B.S. Computer Science · Data Science Concentration</p>
             </div>
-            <div>
-                <nav class="footer__social">
-                    <a href="https://www.linkedin.com/in/murataitov/" target="_blank" class="footer__social-item">
-                        <img src="assets/img/icons/in.svg" alt="LinkedIn">
-                    </a>
-                    <a href="https://t.me/Aitov_sr" target="_blank" class="footer__social-item">
-                        <img src="assets/img/icons/telegram.svg" alt="Telegram">
-                    </a>
-                    <a href="https://github.com/MuratAitov" target="_blank" class="footer__social-item">
-                        <img src="assets/img/icons/github.svg" alt="GitHub">
-                    </a>
-                    <a href="mailto:murat.aitov@icloud.com" class="footer__social-item">
-                        <img src="assets/img/icons/email.png" alt="Email">
-                    </a>
+            <div class="education-meta">
+                <p>January 2023 — May 2026</p>
+                <strong>GPA 3.81 / 4.00</strong>
+            </div>
+        </section>
+
+        <section class="contact" id="contact">
+            <span class="section-number">05 / CONTACT</span>
+            <h2>Want to talk?<br><em>Say hello.</em></h2>
+            <a class="contact-email" href="mailto:muratos1212@gmail.com">muratos1212@gmail.com <span aria-hidden="true">↗</span></a>
+            <div class="contact-bottom">
+                <p>I'm always happy to talk about AI infrastructure, ML systems, robotics, or an interesting software problem.</p>
+                <nav aria-label="Social links">
+                    <a href="https://github.com/MuratAitov" target="_blank" rel="noreferrer">GitHub ↗</a>
+                    <a href="https://www.linkedin.com/in/murat-aitov/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
                 </nav>
             </div>
-        </div>
-    </div>
-    <script src="assets/scripts/fslightbox.js"></script>
-    <script src="assets/scripts/portfolio-interactive.js"></script>
+        </section>
+    </main>
+
+    <footer>
+        <span>© <span id="year">2026</span> Murat Aitov</span>
+        <a href="#top">Back to top ↑</a>
+    </footer>
+
+    <script src="/assets/scripts/home.js"></script>
 </body>
 </html>
