@@ -179,6 +179,7 @@ footer { display: flex; justify-content: space-between; padding: 26px 0 36px; co
     .project-index { display: none; }
     .project-visual, .project-gallery { grid-column: 1; min-height: 245px; }
     .project-gallery { grid-template-columns: 1fr; grid-template-rows: 1.25fr .75fr; }
+    .project-tune .project-gallery { grid-template-columns: 1.2fr .8fr; grid-template-rows: none; }
     .project-results { gap: 22px; }
     .queue-visual > span { display: none; }
     .queue i { width: 29px; }

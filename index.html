@@ -27,8 +27,8 @@
             <span class="sr-only">Open navigation</span>
         </button>
         <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
-            <a href="#work">Work</a>
             <a href="#experience">Experience</a>
+            <a href="#work">Work</a>
             <a href="#expertise">Expertise</a>
             <a class="nav-contact" href="mailto:muratos1212@gmail.com">Let's talk <span aria-hidden="true">↗</span></a>
         </nav>
@@ -52,18 +52,131 @@
             </figure>
         </section>
 
+        <section class="section experience-section" id="experience">
+            <div class="section-heading reveal">
+                <div>
+                    <span class="section-number">01 / EXPERIENCE</span>
+                    <h2>Experience</h2>
+                </div>
+                <p>Professional work across AI products, cloud platforms, robotics, and university classrooms.</p>
+            </div>
+
+            <div class="timeline">
+                <article class="role reveal">
+                    <div class="role-date">MAY 2026 — PRESENT</div>
+                    <div class="role-main">
+                        <h3>Software Engineer</h3>
+                        <p class="company">Registered Agents Inc. / Corporate Tools</p>
+                        <ul>
+                            <li>Build and maintain the customer AI chat on the company website with the team behind the company's AI agents, including a self-service preferences page for customers.</li>
+                            <li>Built the chat's memory layer, now in production. It retrieves each customer's memory with pgvector, consolidates past chats into long-term memory in a background "dreaming" pass, and uses a retrieval strategy chosen through A/B tests.</li>
+                            <li>Cut the tools sent to the model on each request from about 180 to 20 with topic-based routing.</li>
+                            <li>Shipped production MCP tools that customers asked for, including domain search, document approval, invoices, and company details. Found the missing tools with an internal analyzer that reviews AI-to-AI conversations.</li>
+                            <li>Build robot behaviors for the company's Unitree G1 humanoids and A2W wheeled quadruped. Built Finger Bridge, which drives each finger of the G1's Inspire hands from PICO headset hand tracking, and a MuJoCo model of the A2W matched to the real robot's mass before running motions on hardware.</li>
+                        </ul>
+                        <p class="role-stack">Python · FastAPI · Pydantic AI · Vue 3 · PostgreSQL · pgvector · MCP · MuJoCo · Unitree SDK2 · ROS 2</p>
+                    </div>
+                </article>
+
+                <article class="role reveal">
+                    <div class="role-date">NOV 2025 — PRESENT</div>
+                    <div class="role-main">
+                        <h3>Co-Founder & CTO</h3>
+                        <p class="company">Mocerto · Part-time</p>
+                        <ul>
+                            <li>Co-founded Mocerto, an AI checker that validates import documents for import agents and importers in Mexico before submission. Two paying customers so far.</li>
+                            <li>Built the server side, database, and document-processing pipeline on Google Cloud. 3,000 documents have gone through it across 200 pipeline runs.</li>
+                            <li>Wrote a small interpreted rules language, now in production, that defines how fields across documents are matched and compared. Rules change without code changes.</li>
+                        </ul>
+                        <p class="role-stack">Next.js · TypeScript · Python · Google Cloud · PostgreSQL · Cloud Storage</p>
+                    </div>
+                </article>
+
+                <article class="role reveal">
+                    <div class="role-date">JAN 2024 — MAY 2026</div>
+                    <div class="role-main">
+                        <h3>Software Engineer</h3>
+                        <p class="company">Pangeon</p>
+                        <ul>
+                            <li>Trained a Unitree quadruped with a mounted arm to walk and use the arm with reinforcement learning in MuJoCo. Designed the reward and penalty functions and worked through reward hacking and conflicts between the walking and arm goals.</li>
+                            <li>Explored SLAM approaches built on signed distance function (SDF) maps.</li>
+                            <li>Built the dictionary of word meanings behind Parsimony, Pangeon's tree-based language model for word disambiguation.</li>
+                            <li>Built data pipelines and features for 15-minute market forecasting experiments with Yahoo Finance data, sliding windows, and a fractal-based strategy.</li>
+                        </ul>
+                        <p class="role-stack">Python · PyTorch · MuJoCo · Reinforcement Learning · SLAM · Pandas · NumPy</p>
+                    </div>
+                </article>
+
+                <article class="role reveal">
+                    <div class="role-date">SEP 2024 — MAY 2026</div>
+                    <div class="role-main">
+                        <h3>Teaching Assistant</h3>
+                        <p class="company">Gonzaga University</p>
+                        <ul>
+                            <li>Supported more than 200 students across six computer science courses, debugging and explaining Python, C++, Java, and Assembly code. TA'd Organization of Programming Languages twice.</li>
+                        </ul>
+                    </div>
+                </article>
+            </div>
+        </section>
+
         <section class="section" id="work">
             <div class="section-heading reveal">
                 <div>
-                    <span class="section-number">01 / SELECTED WORK</span>
+                    <span class="section-number">02 / SELECTED WORK</span>
                     <h2>Selected projects</h2>
                 </div>
                 <p>Things I have recently built, researched, or am still actively improving.</p>
             </div>
 
             <div class="project-list">
-                <article class="project-feature project-green reveal">
+                <article class="project-feature project-tune reveal">
                     <div class="project-index">01</div>
+                    <div class="project-copy">
+                        <span class="project-status">Side project · November 2026 — Present</span>
+                        <h3>Call the Tune</h3>
+                        <p>Paid song requests for UK bars and clubs. Guests scan a QR code, pick a track, and pay from £3, with no app or sign-up. The track with the most money on it plays first. Payment is a card hold that Stripe captures only when the DJ marks the track played and releases if the DJ passes or the night ends. After the night, Stripe Connect pays the DJ and the venue their shares.</p>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>Node.js</li><li>JavaScript</li><li>Stripe Checkout</li><li>Stripe Connect</li><li>Server-Sent Events</li><li>Render</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://callthetune.co.uk/" target="_blank" rel="noreferrer">Live site ↗</a>
+                        </div>
+                    </div>
+                    <div class="project-gallery" aria-label="Call the Tune demo screenshots">
+                        <figure>
+                            <img src="/assets/img/callthetune/dj-queue.png" alt="DJ panel showing paid requests ranked by the amount on hold" loading="lazy">
+                        </figure>
+                        <figure>
+                            <img src="/assets/img/callthetune/guest-phone.png" alt="Guest phone view of the request queue" loading="lazy">
+                        </figure>
+                        <span class="gallery-caption">DEMO / DJ + GUEST</span>
+                    </div>
+                </article>
+
+                <article class="project-feature project-robotics reveal">
+                    <div class="project-index">02</div>
+                    <div class="project-copy">
+                        <span class="project-status">Robotics · Registered Agents Inc. · 2026</span>
+                        <h3>Unitree A2W<br>Simulation Model</h3>
+                        <p>A MuJoCo model of the Unitree A2W wheeled quadruped, which Unitree does not publish. Built by taking the wheels from another Unitree model, weighing the real robot, and redistributing mass until the simulation matched it. New motions, such as a paw-giving trick for the marketing team, run in simulation first and then on the robot through low-level motor commands.</p>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>Python</li><li>MuJoCo</li><li>Unitree SDK2</li><li>Low-level motor control</li>
+                        </ul>
+                    </div>
+                    <div class="project-gallery" aria-label="MuJoCo obstacle-course simulation screenshots">
+                        <figure>
+                            <img src="/assets/img/robotics/unitree-obstacle-course.png" alt="Unitree A2W model in a MuJoCo obstacle course" loading="lazy">
+                        </figure>
+                        <figure>
+                            <img src="/assets/img/robotics/unitree-obstacle-close.png" alt="Close view of the Unitree A2W model next to an obstacle in MuJoCo" loading="lazy">
+                        </figure>
+                        <span class="gallery-caption">MUJOCO / OBSTACLE ENVIRONMENT</span>
+                    </div>
+                </article>
+
+                <article class="project-feature project-green reveal">
+                    <div class="project-index">03</div>
                     <div class="project-copy">
                         <span class="project-status">In development · July 2026 — Present</span>
                         <h3>LLM GPU Inference<br>Optimization Engine</h3>
@@ -80,7 +193,7 @@
                 </article>
 
                 <article class="project-feature project-purple reveal">
-                    <div class="project-index">02</div>
+                    <div class="project-index">04</div>
                     <div class="project-copy">
                         <span class="project-status">September 2025 — Present</span>
                         <h3>Log Analysis Tool</h3>
@@ -105,29 +218,8 @@
                     </div>
                 </article>
 
-                <article class="project-feature project-robotics reveal">
-                    <div class="project-index">03</div>
-                    <div class="project-copy">
-                        <span class="project-status">Reinforcement learning · Robotics</span>
-                        <h3>Unitree Locomotion<br>Simulation</h3>
-                        <p>PyTorch and MuJoCo reinforcement-learning environments for Unitree B2 and H1 robots, with reward shaping and gait-stability metrics for locomotion training and evaluation.</p>
-                        <ul class="tags" aria-label="Technologies">
-                            <li>Python</li><li>PyTorch</li><li>MuJoCo</li><li>Reinforcement Learning</li><li>CUDA</li>
-                        </ul>
-                    </div>
-                    <div class="project-gallery" aria-label="MuJoCo obstacle-course simulation screenshots">
-                        <figure>
-                            <img src="/assets/img/robotics/unitree-obstacle-course.png" alt="Unitree robot navigating a MuJoCo obstacle course" loading="lazy">
-                        </figure>
-                        <figure>
-                            <img src="/assets/img/robotics/unitree-obstacle-close.png" alt="Close view of a Unitree robot approaching an obstacle in MuJoCo" loading="lazy">
-                        </figure>
-                        <span class="gallery-caption">MUJOCO / OBSTACLE ENVIRONMENT</span>
-                    </div>
-                </article>
-
                 <article class="project-feature project-blue reveal">
-                    <div class="project-index">04</div>
+                    <div class="project-index">05</div>
                     <div class="project-copy">
                         <span class="project-status">November 2025</span>
                         <h3>Soft Real-Time<br>Processing Engine</h3>
@@ -167,70 +259,6 @@
                         <span>View →</span>
                     </a>
                 </div>
-            </div>
-        </section>
-
-        <section class="section experience-section" id="experience">
-            <div class="section-heading reveal">
-                <div>
-                    <span class="section-number">02 / EXPERIENCE</span>
-                    <h2>Experience</h2>
-                </div>
-                <p>Professional work across AI products, cloud platforms, robotics, and university classrooms.</p>
-            </div>
-
-            <div class="timeline">
-                <article class="role reveal">
-                    <div class="role-date">MAY 2026 — PRESENT</div>
-                    <div class="role-main">
-                        <h3>Software Engineer</h3>
-                        <p class="company">Registered Agents Inc. / Corporate Tools</p>
-                        <ul>
-                            <li>Reduced the MCP tool surface from approximately 180 to 20 context-relevant tools through topic-based routing, minimizing context overhead and simplifying tool selection.</li>
-                            <li>Developed new MCP tools from customer and product needs and integrated them into production agent workflows.</li>
-                            <li>Conducted code reviews, debugged production issues, and maintained AI chat and backend services.</li>
-                        </ul>
-                        <p class="role-stack">Python · Ruby on Rails · Vue.js · AI Agents · MCP</p>
-                    </div>
-                </article>
-
-                <article class="role reveal">
-                    <div class="role-date">NOV 2025 — PRESENT</div>
-                    <div class="role-main">
-                        <h3>Co-Founder & Software Engineer</h3>
-                        <p class="company">Mocerto</p>
-                        <ul>
-                            <li>Built and deployed a Google Cloud-hosted customs-document validation platform, owning its architecture, PostgreSQL workflows, and Cloud Storage integration.</li>
-                            <li>Designed end-to-end ingestion, validation, storage, and reviewer workflows for real customer operations.</li>
-                        </ul>
-                        <p class="role-stack">Next.js · TypeScript · Google Cloud · PostgreSQL · Cloud Storage</p>
-                    </div>
-                </article>
-
-                <article class="role reveal">
-                    <div class="role-date">JAN 2024 — MAY 2026</div>
-                    <div class="role-main">
-                        <h3>Software Engineer</h3>
-                        <p class="company">Pangeon</p>
-                        <ul>
-                            <li>Built PyTorch/MuJoCo reinforcement-learning environments for Unitree B2 and H1 robots with reward shaping and gait-stability metrics.</li>
-                            <li>Developed Python/SQL pipelines for high-frequency financial data and integrated 15-minute forecasting models.</li>
-                            <li>Engineered NLP preprocessing for an LLM reasoning system with custom POS tagging and Elasticsearch word matching.</li>
-                        </ul>
-                        <p class="role-stack">Python · PyTorch · CUDA · MuJoCo · RL · SQL · Docker · Elasticsearch</p>
-                    </div>
-                </article>
-
-                <article class="role reveal">
-                    <div class="role-date">DEC 2024 — MAY 2026</div>
-                    <div class="role-main">
-                        <h3>Teaching Assistant</h3>
-                        <p class="company">Gonzaga University</p>
-                        <ul>
-                            <li>Supported more than 200 students across six computer science courses, debugging and optimizing Python, C++, Java, and Assembly code.</li>
-                        </ul>
-                    </div>
-                </article>
             </div>
         </section>
 
