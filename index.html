@@ -3,10 +3,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Murat Aitov is an AI/ML systems engineer building production AI agents, GPU-optimized ML systems, and high-performance software.">
+    <meta name="description" content="Murat Aitov is a software engineer building production AI agents, robotics software, and high-performance systems.">
     <meta name="theme-color" content="#f7f7f4">
     <meta property="og:title" content="Murat Aitov — AI/ML Systems Engineer">
-    <meta property="og:description" content="Production AI agents, GPU-optimized ML systems, and high-performance software.">
+    <meta property="og:description" content="Production AI agents, robotics software, and high-performance systems.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://murataitov.github.io/">
     <title>Murat Aitov — AI/ML Systems Engineer</title>
@@ -69,7 +69,7 @@
                         <p class="company">Registered Agents Inc. / Corporate Tools</p>
                         <ul>
                             <li>Build and maintain the customer AI chat on the company website with the team behind the company's AI agents, including a self-service preferences page for customers.</li>
-                            <li>Built the chat's memory layer, now in production. It retrieves each customer's memory with pgvector, consolidates past chats into long-term memory in a background "dreaming" pass, and uses a retrieval strategy chosen through A/B tests.</li>
+                            <li>Built the chat's memory across conversations, now in production. It keeps each customer's facts, preferences, and follow-ups linked to the messages they came from. In an offline replay of 498 chats, the new design cut false "done" marks by 72.5%.</li>
                             <li>Cut the tools sent to the model on each request from about 180 to 20 with topic-based routing.</li>
                             <li>Shipped production MCP tools that customers asked for, including domain search, document approval, invoices, and company details. Found the missing tools with an internal analyzer that reviews AI-to-AI conversations.</li>
                             <li>Build robot behaviors for the company's Unitree G1 humanoids and A2W wheeled quadruped. Built Finger Bridge, which drives each finger of the G1's Inspire hands from PICO headset hand tracking, and a MuJoCo model of the A2W matched to the real robot's mass before running motions on hardware.</li>
@@ -123,18 +123,139 @@
         <section class="section" id="work">
             <div class="section-heading reveal">
                 <div>
-                    <span class="section-number">02 / SELECTED WORK</span>
-                    <h2>Selected projects</h2>
+                    <span class="section-number">02 / WORK</span>
+                    <h2>Projects</h2>
                 </div>
-                <p>Things I have recently built, researched, or am still actively improving.</p>
+                <p>Things I have built, researched, or am still improving.</p>
             </div>
 
-            <div class="project-list">
+            <nav class="group-nav reveal" aria-label="Project groups">
+                <a href="#robotics">Robotics</a>
+                <a href="#ai-ml">AI &amp; ML</a>
+                <a href="#products">Products</a>
+                <a href="#systems">Systems &amp; tools</a>
+            </nav>
+
+            <div class="project-group" id="robotics">
+                <div class="group-heading reveal">
+                    <span class="project-index">01</span>
+                    <h3>Robotics</h3>
+                    <span class="group-count">3 projects</span>
+                </div>
+                <div class="project-list">
+                <article class="project-feature project-robotics reveal">
+                    <div class="project-index" aria-hidden="true"></div>
+                    <div class="project-copy">
+                        <span class="project-status">Robotics · Registered Agents Inc. · 2026</span>
+                        <h4>Unitree A2W<br>Simulation Model</h4>
+                        <p>A MuJoCo model of the Unitree A2W wheeled quadruped, which Unitree does not publish. Built by taking the wheels from another Unitree model, weighing the real robot, and redistributing mass until the simulation matched it. New motions, such as a paw-giving trick for the marketing team, run in simulation first and then on the robot through low-level motor commands.</p>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>Python</li><li>MuJoCo</li><li>Unitree SDK2</li><li>Low-level motor control</li>
+                        </ul>
+                    </div>
+                    <div class="project-gallery" aria-label="MuJoCo obstacle-course simulation screenshots">
+                        <figure>
+                            <img src="/assets/img/robotics/unitree-obstacle-course.png" alt="Unitree A2W model in a MuJoCo obstacle course" loading="lazy">
+                        </figure>
+                        <figure>
+                            <img src="/assets/img/robotics/unitree-obstacle-close.png" alt="Close view of the Unitree A2W model next to an obstacle in MuJoCo" loading="lazy">
+                        </figure>
+                        <span class="gallery-caption">MUJOCO / OBSTACLE ENVIRONMENT</span>
+                    </div>
+                </article>
+                </div>
+                <div class="group-grid">
+                    <article class="mini-card">
+                        <span class="project-status">Robotics · Registered Agents Inc. · 2026</span>
+                        <h4>Finger Bridge</h4>
+                        <p>Per-finger teleoperation of the Unitree G1's Inspire hands. It reduces 26 OpenXR joints from a PICO headset to 6 motor commands that do not depend on hand size, replacing vendor software that only opened or closed the whole hand. Projecting each finger into its bending plane cut the bend error from sideways finger motion from 7.3° to about 1°.</p>
+                        <p class="mini-metric">1,053 hand orientations · no command moved more than 0.14 on the 0–1000 scale</p>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>Python</li><li>OpenXR</li><li>Teleoperation</li><li>Retargeting</li>
+                        </ul>
+                    </article>
+                    <article class="mini-card">
+                        <span class="project-status">January 2026</span>
+                        <h4>MuJoCo Sneaker Vision</h4>
+                        <p>Rendered sneaker 3D models in MuJoCo to generate RGB-D and mask data for 6DoF pose estimation with NVIDIA FoundationPose. Fine-tuned YOLOv8s to detect footwear.</p>
+                        <p class="mini-metric">mAP50 0.51 on Open Images</p>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>Python</li><li>MuJoCo</li><li>YOLOv8</li><li>Docker</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://github.com/MuratAitov/Robotics" target="_blank" rel="noreferrer">Source code ↗</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="project-group" id="ai-ml">
+                <div class="group-heading reveal">
+                    <span class="project-index">02</span>
+                    <h3>AI &amp; ML</h3>
+                    <span class="group-count">3 projects</span>
+                </div>
+                <div class="project-list">
+                <article class="project-feature project-purple reveal">
+                    <div class="project-index" aria-hidden="true"></div>
+                    <div class="project-copy">
+                        <span class="project-status">Team project · September 2025 — May 2026</span>
+                        <h4>Log Analysis Tool</h4>
+                        <p>An anomaly-detection pipeline for device logs. Masking IPs, numbers, timestamps, and paths collapses log lines into message templates, and the models learn to predict the next template. After an LSTM (DeepLog) baseline, we wrote our own transformer with 4 layers and 8 attention heads. The models were trained and evaluated on Azure VMs.</p>
+                        <div class="project-results">
+                            <div><strong>96.3%</strong><span>transformer next-line validation accuracy, one log category</span></div>
+                            <div><strong>91.2%</strong><span>LSTM top-1 on 140,380 predictions from 20 device logs</span></div>
+                            <div><strong>99.05%</strong><span>LSTM top-5 on the same predictions</span></div>
+                        </div>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>Python</li><li>PyTorch</li><li>Transformers</li><li>LSTM</li><li>Azure VMs</li>
+                        </ul>
+                    </div>
+                    <div class="project-visual log-visual" aria-hidden="true">
+                        <div class="terminal-top"><i></i><i></i><i></i><span>next_template.py</span></div>
+                        <div class="log-lines">
+                            <span>14:02:18&nbsp; ip, numbers, paths masked</span>
+                            <span>14:02:18&nbsp; line matched to template</span>
+                            <span>14:02:19&nbsp; next template predicted</span>
+                            <span class="warning">14:02:19&nbsp; unexpected template</span>
+                            <span>14:02:20&nbsp; anomaly flagged</span>
+                        </div>
+                    </div>
+                </article>
+                </div>
+                <div class="group-grid">
+                    <article class="mini-card">
+                        <span class="project-status">March 2026</span>
+                        <h4>DER Cyber-Physical Anomaly Detection</h4>
+                        <p>Audited a distributed-energy-resource dataset for leakage, then compared physical-only, cyber-only, and joint features for anomaly detection.</p>
+                        <p class="mini-metric">0.885 PR-AUC · logistic regression · 5-fold cross-validation</p>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>Python</li><li>scikit-learn</li><li>CatBoost</li>
+                        </ul>
+                    </article>
+                    <article class="mini-card">
+                        <span class="project-status">Pangeon</span>
+                        <h4>Parsimony</h4>
+                        <p>Built the dictionary of word meanings behind Parsimony, Pangeon's tree-based language model for word disambiguation.</p>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>NLP</li><li>Word-sense disambiguation</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+
+            <div class="project-group" id="products">
+                <div class="group-heading reveal">
+                    <span class="project-index">03</span>
+                    <h3>Products</h3>
+                    <span class="group-count">3 projects</span>
+                </div>
+                <div class="project-list">
                 <article class="project-feature project-tune reveal">
-                    <div class="project-index">01</div>
+                    <div class="project-index" aria-hidden="true"></div>
                     <div class="project-copy">
                         <span class="project-status">Side project · November 2026 — Present</span>
-                        <h3>Call the Tune</h3>
+                        <h4>Call the Tune</h4>
                         <p>Paid song requests for UK bars and clubs. Guests scan a QR code, pick a track, and pay from £3, with no app or sign-up. The track with the most money on it plays first. Payment is a card hold that Stripe captures only when the DJ marks the track played and releases if the DJ passes or the night ends. After the night, Stripe Connect pays the DJ and the venue their shares.</p>
                         <ul class="tags" aria-label="Technologies">
                             <li>Node.js</li><li>JavaScript</li><li>Stripe Checkout</li><li>Stripe Connect</li><li>Server-Sent Events</li><li>Render</li>
@@ -153,83 +274,47 @@
                         <span class="gallery-caption">DEMO / DJ + GUEST</span>
                     </div>
                 </article>
-
-                <article class="project-feature project-robotics reveal">
-                    <div class="project-index">02</div>
-                    <div class="project-copy">
-                        <span class="project-status">Robotics · Registered Agents Inc. · 2026</span>
-                        <h3>Unitree A2W<br>Simulation Model</h3>
-                        <p>A MuJoCo model of the Unitree A2W wheeled quadruped, which Unitree does not publish. Built by taking the wheels from another Unitree model, weighing the real robot, and redistributing mass until the simulation matched it. New motions, such as a paw-giving trick for the marketing team, run in simulation first and then on the robot through low-level motor commands.</p>
+                </div>
+                <div class="group-grid">
+                    <article class="mini-card">
+                        <span class="project-status">August 2026</span>
+                        <h4>Parts Radar</h4>
+                        <p>A local-first radar for salvage-yard parts. It polls two Pull &amp; Save yards every 5 hours, decodes VINs through NHTSA, and scores each vehicle for resellable parts. Money, fitment, and scoring decisions stay in deterministic code, and a vision model only reports whether a part is visible. A vehicle is marked gone only after 3 healthy full reconciliations, so one scraper failure cannot expire the whole inventory.</p>
+                        <p class="mini-metric">21 API routes · 23 database tables · 31 tests</p>
                         <ul class="tags" aria-label="Technologies">
-                            <li>Python</li><li>MuJoCo</li><li>Unitree SDK2</li><li>Low-level motor control</li>
+                            <li>TypeScript</li><li>Fastify</li><li>Next.js</li><li>PostgreSQL</li><li>Drizzle ORM</li><li>Docker Compose</li>
                         </ul>
-                    </div>
-                    <div class="project-gallery" aria-label="MuJoCo obstacle-course simulation screenshots">
-                        <figure>
-                            <img src="/assets/img/robotics/unitree-obstacle-course.png" alt="Unitree A2W model in a MuJoCo obstacle course" loading="lazy">
-                        </figure>
-                        <figure>
-                            <img src="/assets/img/robotics/unitree-obstacle-close.png" alt="Close view of the Unitree A2W model next to an obstacle in MuJoCo" loading="lazy">
-                        </figure>
-                        <span class="gallery-caption">MUJOCO / OBSTACLE ENVIRONMENT</span>
-                    </div>
-                </article>
-
-                <article class="project-feature project-green reveal">
-                    <div class="project-index">03</div>
-                    <div class="project-copy">
-                        <span class="project-status">In development · July 2026 — Present</span>
-                        <h3>LLM GPU Inference<br>Optimization Engine</h3>
-                        <p>GPU-accelerated Transformer inference and evaluation framework for profiling latency, throughput, memory behavior, and utilization across batch sizes, sequence lengths, and precision settings.</p>
+                    </article>
+                    <article class="mini-card">
+                        <span class="project-status">Team project · November 2024 — May 2025</span>
+                        <h4>SmartEnroll</h4>
+                        <p>A planner that generates a full four-year course plan for Gonzaga students and points out shortcuts, such as earning a minor with one extra course. Real students used it. Wrote the Flask backend's user, course-section, and requirement-combination services and the degree-requirement SQL scripts.</p>
+                        <p class="mini-metric">70 of the team's 197 commits</p>
                         <ul class="tags" aria-label="Technologies">
-                            <li>C++</li><li>Python</li><li>PyTorch</li><li>CUDA</li><li>Mixed Precision</li>
+                            <li>Python</li><li>Flask</li><li>Supabase</li><li>PostgreSQL</li><li>JavaScript</li>
                         </ul>
-                    </div>
-                    <div class="project-visual gpu-visual" aria-hidden="true">
-                        <div class="metric-label">THROUGHPUT PROFILE</div>
-                        <div class="chart-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                        <div class="chart-axis"><span>FP32</span><span>FP16</span></div>
-                    </div>
-                </article>
+                    </article>
+                </div>
+            </div>
 
-                <article class="project-feature project-purple reveal">
-                    <div class="project-index">04</div>
-                    <div class="project-copy">
-                        <span class="project-status">September 2025 — Present</span>
-                        <h3>Log Analysis Tool</h3>
-                        <p>End-to-end anomaly detection pipeline for large-scale system logs using sequence modeling, structured tokenization, and iterative refinement.</p>
-                        <div class="project-results">
-                            <div><strong>98.7%</strong><span>prediction accuracy</span></div>
-                            <div><strong>~50%</strong><span>fewer false positives</span></div>
-                        </div>
-                        <ul class="tags" aria-label="Technologies">
-                            <li>PyTorch</li><li>Transformers</li><li>LSTM/BLSTM</li><li>Azure VMs</li>
-                        </ul>
-                    </div>
-                    <div class="project-visual log-visual" aria-hidden="true">
-                        <div class="terminal-top"><i></i><i></i><i></i><span>anomaly_monitor.py</span></div>
-                        <div class="log-lines">
-                            <span>14:02:18&nbsp; request accepted</span>
-                            <span>14:02:19&nbsp; sequence encoded</span>
-                            <span class="warning">14:02:19&nbsp; anomaly detected</span>
-                            <span>14:02:20&nbsp; confidence 0.987</span>
-                            <span>14:02:20&nbsp; alert dispatched</span>
-                        </div>
-                    </div>
-                </article>
-
+            <div class="project-group" id="systems">
+                <div class="group-heading reveal">
+                    <span class="project-index">04</span>
+                    <h3>Systems &amp; tools</h3>
+                    <span class="group-count">3 projects</span>
+                </div>
+                <div class="project-list">
                 <article class="project-feature project-blue reveal">
-                    <div class="project-index">05</div>
+                    <div class="project-index" aria-hidden="true"></div>
                     <div class="project-copy">
                         <span class="project-status">November 2025</span>
-                        <h3>Soft Real-Time<br>Processing Engine</h3>
-                        <p>Multithreaded C/Linux runtime with an explicit lifecycle state machine, graceful shutdown, a lock-free bounded SPSC ring buffer, and a bounded MPMC queue.</p>
+                        <h4>Soft Real-Time<br>Processing Engine</h4>
+                        <p>A multithreaded C/Linux runtime with a lock-free SPSC ring buffer, a bounded MPMC worker queue, and BLOCK, DROP, and SHED_OLD backpressure policies. It schedules by deadline on a monotonic clock and supports CPU affinity, real-time scheduling policies, graceful shutdown on SIGINT and SIGTERM, fault injection, and p50, p95, and p99 latency histograms. It has 16 unit tests.</p>
                         <ul class="tags" aria-label="Technologies">
-                            <li>C</li><li>Linux</li><li>POSIX Threads</li><li>Concurrency</li>
+                            <li>C</li><li>Linux</li><li>POSIX Threads</li><li>Lock-free data structures</li>
                         </ul>
                         <div class="project-links">
                             <a href="https://github.com/MuratAitov/SoftRT-Scheduler" target="_blank" rel="noreferrer">Source code ↗</a>
-                            <a href="/projects/soft-rt-scheduler.html">Case study →</a>
                         </div>
                     </div>
                     <div class="project-visual queue-visual" aria-hidden="true">
@@ -238,26 +323,32 @@
                         <b>→</b><span>CONSUMER</span>
                     </div>
                 </article>
-            </div>
-
-            <div class="archive-row reveal">
-                <span>Other projects</span>
-                <div>
-                    <a href="/projects/parsimony.html">
-                        <strong>Parsimony</strong>
-                        <small>NLP parsing and semantic word matching</small>
-                        <span>View →</span>
-                    </a>
-                    <a href="/projects/condor.html">
-                        <strong>Condor</strong>
-                        <small>15-minute financial forecasting system</small>
-                        <span>View →</span>
-                    </a>
-                    <a href="/projects/smartenroll.html">
-                        <strong>SmartEnroll</strong>
-                        <small>Course planning and conflict detection</small>
-                        <span>View →</span>
-                    </a>
+                </div>
+                <div class="group-grid">
+                    <article class="mini-card">
+                        <span class="project-status">April 2026 · npm package</span>
+                        <h4>pi-sync</h4>
+                        <p>An extension for the Pi coding agent, published on npm as pi-sync-suite. It syncs settings, skills, themes, and prompts across machines through a private Git repository and exports chats. A secret scan runs before every push, remotes are SSH-only so Git never prompts, and symlinks are never followed.</p>
+                        <p class="mini-metric">43 tests in CI · Linux, macOS, Windows · Node 20 and 22</p>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>TypeScript</li><li>Node.js</li><li>Git</li><li>GitHub Actions</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://github.com/MuratAitov/pi-sync" target="_blank" rel="noreferrer">Source code ↗</a>
+                        </div>
+                    </article>
+                    <article class="mini-card">
+                        <span class="project-status">December 2024 — January 2026</span>
+                        <h4>Chess Engine and Game</h4>
+                        <p>A chess rules engine and AI written from scratch. The AI uses alpha-beta search with iterative deepening, a Zobrist-hashed transposition table, move ordering, and quiescence search.</p>
+                        <p class="mini-metric">4 difficulty levels · 100 unit tests</p>
+                        <ul class="tags" aria-label="Technologies">
+                            <li>Python</li><li>pytest</li>
+                        </ul>
+                        <div class="project-links">
+                            <a href="https://github.com/MuratAitov/chess-game" target="_blank" rel="noreferrer">Source code ↗</a>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -272,7 +363,7 @@
 
             <div class="expertise-grid">
                 <article class="expertise-card reveal"><span>01</span><h3>AI Agents & MCP</h3><p>Model Context Protocol, tool routing, agent workflows, Transformers</p></article>
-                <article class="expertise-card reveal"><span>02</span><h3>GPU & ML Systems</h3><p>CUDA, PyTorch, GPU profiling, mixed precision, reinforcement learning</p></article>
+                <article class="expertise-card reveal"><span>02</span><h3>Robotics & ML</h3><p>MuJoCo, ROS 2, Unitree SDK2, PyTorch, reinforcement learning (PPO), transformers</p></article>
                 <article class="expertise-card reveal"><span>03</span><h3>Systems Engineering</h3><p>C, C++, Linux/Unix, POSIX Threads, concurrency, socket programming</p></article>
                 <article class="expertise-card reveal"><span>04</span><h3>Data & Cloud</h3><p>Python, SQL, PostgreSQL, Docker, Google Cloud, Azure VMs</p></article>
             </div>
